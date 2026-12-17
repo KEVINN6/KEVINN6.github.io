@@ -1,5 +1,74 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>K's Blog</title><link>https://KEVINN6.github.io</link><description>kevinn's Blog</description><copyright>K's Blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/135682176?v=4&amp;size=64</url><title>avatar</title><link>https://KEVINN6.github.io</link></image><lastBuildDate>Wed, 03 Jun 2026 08:26:45 +0000</lastBuildDate><managingEditor>K's Blog</managingEditor><ttl>60</ttl><webMaster>K's Blog</webMaster><item><title>大模型对抗攻击之基于热力图进行针对性的扰动</title><link>https://KEVINN6.github.io/post/da-mo-xing-dui-kang-gong-ji-zhi-ji-yu-re-li-tu-jin-xing-zhen-dui-xing-de-rao-dong.html</link><description># 大模型对抗攻击之基于热力图进行针对性的扰动
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>K's Blog</title><link>https://KEVINN6.github.io</link><description>kevinn's Blog</description><copyright>K's Blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://avatars.githubusercontent.com/u/135682176?v=4&amp;size=64</url><title>avatar</title><link>https://KEVINN6.github.io</link></image><lastBuildDate>Thu, 17 Dec 2026 14:11:27 +0000</lastBuildDate><managingEditor>K's Blog</managingEditor><ttl>60</ttl><webMaster>K's Blog</webMaster><item><title>使用Streamlit前端以及ollama后端搭建聊天机器人</title><link>https://KEVINN6.github.io/post/shi-yong-Streamlit-qian-duan-yi-ji-ollama-hou-duan-da-jian-liao-tian-ji-qi-ren.html</link><description>## Streamlit
+使用```streamlit run 123.py```运行对应的python前端代码
+[https://docs.streamlit.io/develop/api-reference](url)可以查看对应可以使用的组件
+前端页面：
+```
+import streamlit as st
+import time
+
+from streamlit import session_state
+
+import ollama_utils
+
+st.title('Chat bot test')
+
+if 'messages' not in st.session_state:
+    st.session_state['messages'] = []
+    st.session_state['messages'].append({'role': 'assistant', 'content': 'What can i help you?'})
+
+# history data
+# st.chat_message('assistant').write('What can i help you?')
+for message in st.session_state['messages']:
+    st.chat_message(message['role']).write(message['content'])
+
+
+prompt = st.chat_input('Say something')
+
+if prompt is not None:
+
+    st.chat_message('user').write(prompt)
+    st.session_state['messages'].append({'role': 'user', 'content': prompt})
+    messages = [
+        {'role': 'user', 'content': prompt},
+    ]
+    with st.spinner('Thinking...'):
+        result = ollama_utils.get_ollama_chat_result(st.session_state['messages'][-20:])
+        print(st.session_state['messages'][-20:])
+    st.chat_message('assistant').write(result)
+    st.session_state['messages'].append({'role': 'assistant', 'content': result})
+
+
+```
+## Ollama
+使用ollama进行本地模型调用 本地部署qwen2.5:3b模型
+前端调用```get_ollama_chat_result```方法
+```
+import ollama
+client = ollama.Client('http://127.0.0.1:11434/')
+
+
+def get_ollama_chat_result(messages):
+    result = client.chat(
+        model='qwen2.5:3b',
+        messages=messages
+    )
+    return result.message.content
+
+if __name__ == '__main__':
+    messages = [
+        {'role': 'user', 'content': '你是谁'},
+    ]
+    data = get_ollama_chat_result(messages)
+    print(data)
+```
+
+
+包含了单次历史消息保存，每次对话将最近20条消息发送给本地ollama模型
+
+效果如下：
+
+&lt;img width='751' height='583' alt='Screenshot 2026-12-17 at 10 05 24 PM' src='https://github.com/user-attachments/assets/8516feee-2d7c-4a09-9e77-eadf2fba2a71' /&gt;。</description><guid isPermaLink="true">https://KEVINN6.github.io/post/shi-yong-Streamlit-qian-duan-yi-ji-ollama-hou-duan-da-jian-liao-tian-ji-qi-ren.html</guid><pubDate>Thu, 17 Dec 2026 14:09:30 +0000</pubDate></item><item><title>大模型对抗攻击之基于热力图进行针对性的扰动</title><link>https://KEVINN6.github.io/post/da-mo-xing-dui-kang-gong-ji-zhi-ji-yu-re-li-tu-jin-xing-zhen-dui-xing-de-rao-dong.html</link><description># 大模型对抗攻击之基于热力图进行针对性的扰动
 ## 1 初步修改测试
 &lt;img width='1588' height='485' alt='Image' src='https://github.com/user-attachments/assets/022af6fb-fdfa-4774-9700-a48ef3a781ae' /&gt;
 将扰动与生成的热力图对应的矩阵掩码相乘再与原图进行叠加
