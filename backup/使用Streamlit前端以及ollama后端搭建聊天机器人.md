@@ -1,5 +1,5 @@
 ## Streamlit
-使用```streamlit run 123.py```运行对应的python前端代码
+使用```streamlit run xxx.py```运行对应的python前端代码
 [https://docs.streamlit.io/develop/api-reference](url)可以查看对应可以使用的组件
 前端页面：
 ```
